@@ -18,7 +18,7 @@ class GeminiProvider implements AiProvider {
         this.chatModel = chatModel;
         this.embeddingModel = embeddingModel;
         this.http = RestClient.builder()
-            .baseUrl("https://generativelanguage.googleapis.com/v1beta/models/")
+            .baseUrl("https://generativelanguage.googleapis.com/v1beta")
             .defaultHeader("x-goog-api-key", key).build();
     }
 
@@ -46,6 +46,6 @@ class GeminiProvider implements AiProvider {
     }
 
     private JsonNode post(String path, Object body) {
-        return http.post().uri(path).body(body).retrieve().body(JsonNode.class);
+        return http.post().uri("/models/" + path).body(body).retrieve().body(JsonNode.class);
     }
 }
