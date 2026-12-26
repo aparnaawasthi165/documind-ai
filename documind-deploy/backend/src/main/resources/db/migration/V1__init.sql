@@ -1,0 +1,17 @@
+CREATE EXTENSION IF NOT EXISTS vector;
+CREATE TABLE document (
+  id BIGSERIAL PRIMARY KEY,
+  name TEXT NOT NULL,
+  sha256 TEXT NOT NULL UNIQUE,
+  size_bytes BIGINT NOT NULL,
+  status TEXT NOT NULL,
+  error TEXT,
+  uploaded_at TIMESTAMPTZ NOT NULL DEFAULT now()
+);
+CREATE TABLE chunk (
+  id BIGSERIAL PRIMARY KEY,
+  document_id BIGINT NOT NULL REFERENCES document ON DELETE CASCADE,
+  page INT NOT NULL,
+  content TEXT NOT NULL,
+  embedding vector(768) NOT NULL
+);

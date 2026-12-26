@@ -1,0 +1,8 @@
+DELETE FROM document; -- phase 1 uploads have no owner
+CREATE TABLE app_user (id BIGSERIAL PRIMARY KEY, email TEXT NOT NULL UNIQUE, password_hash TEXT NOT NULL);
+ALTER TABLE document ADD user_id BIGINT NOT NULL REFERENCES app_user ON DELETE CASCADE;
+ALTER TABLE document DROP CONSTRAINT document_sha256_key;
+ALTER TABLE document ADD UNIQUE (user_id, sha256);
+CREATE TABLE conversation (id BIGSERIAL PRIMARY KEY, user_id BIGINT NOT NULL REFERENCES app_user ON DELETE CASCADE, title TEXT NOT NULL DEFAULT 'New chat');
+CREATE TABLE message (id BIGSERIAL PRIMARY KEY, conversation_id BIGINT NOT NULL REFERENCES conversation ON DELETE CASCADE,
+  role TEXT NOT NULL, content TEXT NOT NULL, sources TEXT NOT NULL DEFAULT '[]');
